@@ -6,7 +6,37 @@ module.exports = function(app){
     app.use(bodyParser.json());
     app.use(bodyParser.urlencoded({ extended: true }));
 
-    app.get('/story/fetch', function(req,res){
+    app.get('/story/fetch', async function(req,res){
+
+        const { cursor, limit = 10 } = req.query;
+        let query = {};
+    
+        // If a cursor is provided, add it to the query
+        if (cursor) {
+          query._id = { $gt: cursor };
+        }
+
+        try {
+
+            // Fetch stories using the cursor-based query
+            const stories = await Story.find(query).limit(Number(limit));
+        
+            // Extract the next and previous cursor from the result
+            const prevCursor = cursor && stories.length > 0 ? stories[0]._id : null;
+            const nextCursor = stories.length > 0 ? stories[stories.length - 1]._id : null;
+        
+            // Return the paginated data
+            return res.status(200).json({
+                status: 200,
+                nextCursor,
+                prevCursor,
+                totalResults: stories.length,
+                stories,
+            });
+            
+        } catch (error) {
+            
+        }
 
     })
 
