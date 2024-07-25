@@ -11,6 +11,6 @@ const storySchema = new Schema({
     storyThumbnailUrl: String
 });
 
-const Stories = monogoose.model('Story', storySchema);
+const Story = monogoose.model('Story', storySchema);
 
-module.exports = Stories;
+module.exports = Story;
