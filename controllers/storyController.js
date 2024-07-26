@@ -35,7 +35,7 @@ module.exports = function(app){
             });
             
         } catch (error) {
-            
+            res.status(500).send(JSON.stringify({reason}));
         }
 
     })
