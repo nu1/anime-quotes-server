@@ -1,6 +1,6 @@
-const monogoose = require('mongoose');
+const mongoose = require('mongoose');
 
-const Schema = monogoose.Schema;
+const Schema = mongoose.Schema;
 
 const storySchema = new Schema({
     title: String,
@@ -11,6 +11,6 @@ const storySchema = new Schema({
     storyThumbnailUrl: String
 });
 
-const Story = monogoose.model('Story', storySchema);
+const Story = mongoose.model('Story', storySchema);
 
 module.exports = Story;
