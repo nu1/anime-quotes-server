@@ -1,14 +1,20 @@
 {
-  "name": "profile-creator-server",
+  "name": "anime-quotes-server",
   "version": "1.0.0",
   "main": "index.js",
   "scripts": {
+    "start": "node index.js",
+    "dev": "node --watch index.js",
+    "docker:up": "docker compose up -d --build",
+    "docker:down": "docker compose down",
+    "docker:logs": "docker compose logs -f",
+    "docker:db": "docker compose up -d mongo",
     "test": "echo \"Error: no test specified\" && exit 1"
   },
   "keywords": [],
   "author": "",
   "license": "ISC",
-  "description": "",
+  "description": "Express and MongoDB REST API backend for the Anime Quotes mobile backend evaluation project",
   "dependencies": {
     "body-parser": "^1.20.2",
     "dotenv": "^16.4.5",
